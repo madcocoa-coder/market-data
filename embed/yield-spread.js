@@ -168,7 +168,7 @@
     var span = last - min;
     chart.options.scales.x.ticks.stepSize = span > 30 ? 5 : span > 12 ? 2 : 1;
     chart.update();
-    root.querySelectorAll(".gi-ys__ranges button").forEach(function (b) {
+    root.querySelectorAll(".gi-ys__ranges button[data-years]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(Number(b.dataset.years) === years));
     });
   }
@@ -180,9 +180,86 @@
     chart.options.scales.y2.display = on;
     chart.update();
   });
-  root.querySelectorAll(".gi-ys__ranges button").forEach(function (b) {
+  root.querySelectorAll(".gi-ys__ranges button[data-years]").forEach(function (b) {
     b.addEventListener("click", function () { setRange(Number(b.dataset.years)); });
   });
+
+
+  // ── 拡大表示 ─────────────────────────────────────────
+  // PC：要素を全画面に。Android：全画面＋横向きロック。
+  // iPhone（要素の全画面に非対応）：画面いっぱいの重ね表示。縦持ちのときはチャートを90度回して横長で見せる
+  var expandBtn = document.createElement("button");
+  expandBtn.type = "button";
+  expandBtn.className = "gi-ys__expand";
+  expandBtn.setAttribute("aria-label", "チャートを拡大表示");
+  expandBtn.textContent = "⤢ 拡大";
+  var ranges = root.querySelector(".gi-ys__ranges");
+  ranges.insertBefore(expandBtn, ranges.querySelector(".gi-ys__toggle"));
+
+  var mode = null; // "fs"（ネイティブ全画面）| "overlay"（重ね表示）
+  var fsEl = function () { return document.fullscreenElement || document.webkitFullscreenElement; };
+  var isMobile = function () { return window.matchMedia("(pointer: coarse)").matches; };
+  var isPortrait = function () { return window.innerHeight > window.innerWidth; };
+
+  function refresh() {
+    var rotated = mode === "overlay" && isPortrait();
+    root.classList.toggle("is-rotated", rotated);
+    if (chart) {
+      // 回転中はタッチ位置がずれるのでツールチップを止める
+      chart.options.events = rotated ? [] : ["mousemove", "mouseout", "click", "touchstart", "touchmove"];
+      chart.resize();
+      chart.update();
+    }
+  }
+  function enter() {
+    var req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) {
+      try {
+        var r = req.call(root, { navigationUI: "hide" });
+        mode = "fs";
+        root.classList.add("is-expanded");
+        Promise.resolve(r).then(function () {
+          if (isMobile() && screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock("landscape").catch(function () {});
+          }
+          refresh();
+        }).catch(overlay);
+        return;
+      } catch (e) { /* 下の重ね表示へ */ }
+    }
+    overlay();
+  }
+  function overlay() {
+    mode = "overlay";
+    root.classList.add("is-expanded", "is-overlay");
+    document.documentElement.classList.add("gi-ys-lock");
+    refresh();
+  }
+  function exit() {
+    if (mode === "fs" && fsEl()) {
+      if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} }
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      return; // 後片付けは fullscreenchange で
+    }
+    cleanup();
+  }
+  function cleanup() {
+    mode = null;
+    root.classList.remove("is-expanded", "is-overlay", "is-rotated");
+    document.documentElement.classList.remove("gi-ys-lock");
+    expandBtn.textContent = "⤢ 拡大";
+    refresh();
+  }
+  expandBtn.addEventListener("click", function () {
+    if (mode) { exit(); return; }
+    enter();
+    expandBtn.textContent = "✕ 閉じる";
+  });
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (mode === "fs" && !fsEl()) cleanup(); else refresh(); });
+  });
+  window.addEventListener("resize", function () { if (mode) refresh(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && mode === "overlay") cleanup(); });
 
   fetch(DATA_URL, { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
