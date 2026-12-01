@@ -1,0 +1,34 @@
+/* 米10年−2年 金利差チャート（wp-embed.html から読み込む） */
+.gi-ys{--ys-bg:#f7f9fc;--ys-fg:#1b2533;--ys-muted:#5b6675;--ys-line:#d9dfe8;--ys-pos:#2f6fb3;--ys-pos-fill:rgba(47,111,179,.18);--ys-neg:#c8323c;--ys-neg-fill:rgba(200,50,60,.30);--ys-band:rgba(110,120,135,.13);--ys-band-text:#6b7583;--ys-stock:#d9822b;
+  font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;background:var(--ys-bg);color:var(--ys-fg);border:1px solid var(--ys-line);border-radius:10px;padding:16px;margin:1.5em 0;box-sizing:border-box;max-width:100%;line-height:1.6}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .gi-ys{--ys-bg:#151b24;--ys-fg:#e6ebf2;--ys-muted:#9aa6b6;--ys-line:#2c3644;--ys-pos:#6ea8e8;--ys-pos-fill:rgba(110,168,232,.20);--ys-neg:#ef6b73;--ys-neg-fill:rgba(239,107,115,.32);--ys-band:rgba(160,172,190,.12);--ys-band-text:#9aa6b6;--ys-stock:#f0a050}}
+html[data-theme="dark"] .gi-ys{--ys-bg:#151b24;--ys-fg:#e6ebf2;--ys-muted:#9aa6b6;--ys-line:#2c3644;--ys-pos:#6ea8e8;--ys-pos-fill:rgba(110,168,232,.20);--ys-neg:#ef6b73;--ys-neg-fill:rgba(239,107,115,.32);--ys-band:rgba(160,172,190,.12);--ys-band-text:#9aa6b6;--ys-stock:#f0a050}
+.gi-ys *{box-sizing:border-box}
+.gi-ys [hidden]{display:none!important}
+.gi-ys p{margin:0}
+.gi-ys__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
+.gi-ys__now{display:flex;flex-direction:column;min-width:0}
+.gi-ys__label{font-size:12px;color:var(--ys-muted);letter-spacing:.04em}
+.gi-ys__value{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.gi-ys__date{font-size:12px;color:var(--ys-muted)}
+.gi-ys__pill{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--ys-pos-fill);color:var(--ys-pos);white-space:nowrap}
+.gi-ys__pill.is-neg{background:var(--ys-neg-fill);color:var(--ys-neg)}
+.gi-ys__summary{margin-top:8px;font-size:14px}
+.gi-ys__ranges{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px}
+.gi-ys__ranges button{font:inherit;font-size:13px;padding:4px 12px;border-radius:6px;border:1px solid var(--ys-line);background:transparent;color:var(--ys-fg);cursor:pointer}
+.gi-ys__ranges button[aria-pressed="true"]{background:var(--ys-fg);color:var(--ys-bg);border-color:var(--ys-fg)}
+.gi-ys__ranges button:focus-visible{outline:2px solid var(--ys-pos);outline-offset:2px}
+.gi-ys__toggle{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin-left:auto;cursor:pointer}
+.gi-ys__toggle input{accent-color:var(--ys-stock);width:16px;height:16px;margin:0}
+.gi-ys__legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--ys-muted);margin-bottom:6px}
+.gi-ys__legend span{display:inline-flex;align-items:center;gap:6px}
+.gi-ys__sw{display:inline-block;width:16px;height:3px;border-radius:2px}
+.gi-ys__sw--spread{background:var(--ys-pos)}
+.gi-ys__sw--stock{background:var(--ys-stock)}
+.gi-ys__canvas{position:relative;height:340px;width:100%}
+@media (max-width:480px){.gi-ys__canvas{height:260px}.gi-ys__value{font-size:26px}}
+.gi-ys__events{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 16px;font-size:13px;font-variant-numeric:tabular-nums}
+.gi-ys__events li{display:flex;gap:6px;min-width:0}
+.gi-ys__events b{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;border-radius:50%;background:var(--ys-band);color:var(--ys-fg);font-size:11px}
+.gi-ys__note{margin-top:12px;font-size:12px;color:var(--ys-muted)}
+.gi-ys__credit{margin-top:6px;font-size:11px;color:var(--ys-muted);word-break:break-word}
