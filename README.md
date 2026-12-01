@@ -34,12 +34,15 @@ WordPress のカスタムHTMLブロック ──(閲覧時に読み込み)──
 
 ## 3. WordPress に貼る
 
-1. `wp-embed.html` の `DATA_URL` は設定済み：
-   ```
-   https://raw.githubusercontent.com/madcocoa-coder/market-data/main/data/t10y2y.json
-   ```
-2. 記事 or 固定ページで「カスタムHTML」ブロックを追加して、ファイルの中身を全部貼る
-3. プレビューで表示を確認して公開
+1. 記事 or 固定ページで「カスタムHTML」ブロックを追加して、`wp-embed.html` の中身（1行）を全部貼る
+2. プレビューで表示を確認して公開
+
+`wp-embed.html` は見た目（`embed/yield-spread.css`）と動き（`embed/yield-spread.js`）を jsDelivr 経由で読み込むだけの短いコード。
+WordPress は貼ったコードの改行を `<br>` や `<p>` に変えたり `&&` を書き換えたりするため、CSSとJSを直接貼ると壊れて
+「読み込み中」のまま止まる（2026-12-02 に実際に発生）。そのため本体はリポジトリ側に置き、貼るコードは改行なしの1行にしている。
+
+- DATA_URL や `EVENTS` は `embed/yield-spread.js` にある。直したら main に入れるだけでブログに反映される
+  （jsDelivr のキャッシュで最大12時間ほど遅れる。急ぐときは https://purge.jsdelivr.net/gh/madcocoa-coder/market-data@main/embed/yield-spread.js を開く）
 
 ## Claudeのプロジェクトから参照する
 
@@ -62,7 +65,7 @@ S&P500 の重ね線は、Robert Shiller 氏の公開データ（github.com/datas
 
 ## カスタマイズ
 
-- 下落局面の追加・修正：`wp-embed.html` の `EVENTS`
+- 下落局面の追加・修正：`embed/yield-spread.js` の `EVENTS`
 - S&P500を最初から表示しない：`id="gi-ys-stock"` の `checked` を外す
-- 色：`.gi-ys{ --ys-... }` のCSS変数
+- 色：`embed/yield-spread.css` の `.gi-ys{ --ys-... }` のCSS変数
 - 更新時刻：`.github/workflows/update-t10y2y.yml` の `cron`
