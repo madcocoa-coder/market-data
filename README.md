@@ -43,6 +43,7 @@ WordPress は貼ったコードの改行を `<br>` や `<p>` に変えたり `&&
 
 - DATA_URL や `EVENTS` は `embed/yield-spread.js` にある。直したら main に入れるだけでブログに反映される
   （jsDelivr のキャッシュで最大12時間ほど遅れる。急ぐときは https://purge.jsdelivr.net/gh/madcocoa-coder/market-data@main/embed/yield-spread.js を開く）
+- 見た目や動きを変えたときは、ブログに貼ったコードの `?v=日付` も新しい日付に書き換える。スマホのブラウザは古いJS/CSSを数日抱えたままにするため、URLを変えないと新しい版が読まれない（2026-12-02 に拡大ボタンが出ない形で発生）
 
 ## Claudeのプロジェクトから参照する
 
