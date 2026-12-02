@@ -20,7 +20,7 @@ GitHub：https://github.com/madcocoa-coder/market-data （Duetのフォルダと
 
 ## ファイル
 - `wp-embed.html`：WordPressに貼る1行のスニペット（HTMLのみ。CSS/JSはjsDelivr経由で `embed/` から読む。WordPressが改行を<br>/<p>に変えてインラインのCSS/JSを壊すため、貼る側は改行なしの1行を保つこと）
-- `embed/yield-spread.css` / `embed/yield-spread.js`：チャート本体（DATA_URL・EVENTSはJS側）
+- `embed/yield-spread.css` / `embed/yield-spread.js`：チャート本体（DATA_URL・EVENTSはJS側）。変更したら貼るコードの `?v=日付` を上げる（WordPressの金利差ページ page_id=3723 も書き換える）
 - `scripts/fetch_t10y2y.py`：取得スクリプト（標準ライブラリのみ）
 - `.github/workflows/update-t10y2y.yml`：毎日実行
 - `data/t10y2y_preview.json`：プレビュー用サンプル（1976〜2019週次＋2020〜月次）。本番では使わない
